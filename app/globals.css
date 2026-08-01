@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #08070d;
+    color: #e5e1e4;
+    font-family: var(--font-sora), system-ui, sans-serif;
+  }
+  body {
+    overscroll-behavior: none;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom Fluor Purpure Glow & Glass utilities */
+.fluor-glow-box {
+  box-shadow: 0 0 50px -5px rgba(223, 0, 255, 0.4);
+}
+
+.fluor-text-glow {
+  text-shadow: 0 0 20px rgba(223, 0, 255, 0.7), 0 0 40px rgba(189, 0, 255, 0.4);
+}
+
+.fluor-gradient-text {
+  background: linear-gradient(135deg, #f380ff 0%, #DF00FF 50%, #bd00ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fluor-gradient-bg {
+  background: linear-gradient(135deg, #DF00FF 0%, #bd00ff 50%, #7000FF 100%);
+}
+
+.glass-fluor-card {
+  background: rgba(25, 18, 36, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(223, 0, 255, 0.15);
+}
+
+.glass-fluor-card:hover {
+  border-color: rgba(223, 0, 255, 0.4);
+  background: rgba(30, 20, 45, 0.6);
+  box-shadow: 0 10px 40px -10px rgba(223, 0, 255, 0.25);
+}
