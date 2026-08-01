@@ -1,8 +1,15 @@
 "use client";
 
 import React from "react";
+import { getWhatsAppLink, trackMetaContactEvent } from "@/lib/config";
 
 export const Hero: React.FC = () => {
+  const whatsappUrl = getWhatsAppLink();
+
+  const handleContactClick = () => {
+    trackMetaContactEvent();
+  };
+
   return (
     <section className="relative w-full px-6 pt-12 pb-16 md:pt-20 md:pb-24 flex flex-col items-center">
       {/* Central Branding Logo with Fluor Purpure Glow */}
@@ -47,9 +54,10 @@ export const Hero: React.FC = () => {
       {/* WhatsApp CTA Button */}
       <a
         className="group relative w-full max-w-[420px] flex items-center justify-between gap-4 bg-fluor-neon-green py-5 px-8 rounded-full shadow-[0_15px_40px_-10px_rgba(0,254,102,0.5)] hover:shadow-[0_20px_60px_-5px_rgba(0,254,102,0.8)] transition-all hover:-translate-y-1.5 active:scale-95 overflow-hidden"
-        href="https://wa.me/"
+        href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={handleContactClick}
       >
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-[1.2s] ease-in-out"></div>
         <div className="flex items-center gap-4">
