@@ -38,7 +38,8 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
         />
-
+      </head>
+      <body className="bg-fluor-bg text-white font-body selection:bg-fluor-primary/30 selection:text-white min-h-screen flex flex-col antialiased">
         {/* Facebook Meta Pixel Code */}
         <Script
           id="fb-pixel"
@@ -67,8 +68,6 @@ export default function RootLayout({
             alt="facebook-pixel"
           />
         </noscript>
-      </head>
-      <body className="bg-fluor-bg text-white font-body selection:bg-fluor-primary/30 selection:text-white min-h-screen flex flex-col antialiased">
         {children}
       </body>
     </html>

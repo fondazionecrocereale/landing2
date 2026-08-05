@@ -1,9 +1,15 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { getWhatsAppLink, trackMetaContactEvent } from "@/lib/config";
 
 export const StickyMobileBar: React.FC = () => {
   const [isVisible, setIsVisible] = useState(true);
+  const whatsappUrl = getWhatsAppLink();
+
+  const handleContactClick = () => {
+    trackMetaContactEvent();
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -30,9 +36,10 @@ export const StickyMobileBar: React.FC = () => {
     >
       <a
         className="flex items-center justify-between gap-4 bg-fluor-neon-green/95 backdrop-blur-md shadow-[0_10px_35px_rgba(0,0,0,0.6)] rounded-2xl py-4 px-6 border border-white/30 active:scale-95 transition-transform"
-        href="https://wa.me/"
+        href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={handleContactClick}
       >
         <div className="flex items-center gap-4">
           <div className="w-10 h-10 rounded-full bg-[#003613]/10 flex items-center justify-center">
